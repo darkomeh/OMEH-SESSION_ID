@@ -6,32 +6,37 @@ const pino = require("pino");
 const { Boom } = require("@hapi/boom");
 
 const MESSAGE = process.env.MESSAGE || `
-𝐇𝐢
+>╔═══✦ ✦ ✦═══╗  
+👑    𝐎𝐌𝐄𝐇 𝐌𝐃   👑
+╚═══✦ ✦ ✦═══╝  
 
+⚡ 𝑾𝑬𝑳𝑪𝑶𝑴𝑬 𝑻𝑶 𝑻𝑯𝑬 𝑵𝑬𝑿𝑼𝑺 ⚡  
+🔥 Power | Speed | Respect | Control 🔥  
 
-> WE ARE THE TECH KINGS🌹
+༒ 𝖄𝖔𝖚𝖗 𝕾𝖊𝖘𝖘𝖎𝖔𝖓 𝕶𝖊𝖞 ༒  
+┏━━━━━━━━━━━━━┓  
+[☝️SESSION_ID_HERE☝️]  
+┗━━━━━━━━━━━━━┛  
+❌ 𝗗𝗢 𝗡𝗢𝗧 𝗦𝗛𝗔𝗥𝗘 𝗧𝗛𝗜𝗦 𝗞𝗘𝗬 ❌  
 
+This is your key. This is your throne.  
+Not Your Ally 🤝 · Not Your Brother 🥶 · Not Your Crew 💀  
 
+━━━━━━━━━━━━━━━━━━━  
 
+⚔️ 𝗦𝗬𝗦𝗧𝗘𝗠 𝗖𝗢𝗠𝗠𝗔𝗡𝗗𝗠𝗘𝗡𝗧𝗦 ⚔️  
+☠️ Leak It = Lose The Throne  
+⚡ Guard It = Hold Your Power  
+👑 Your Bot = Your Legacy  
 
-> PRESENTING TO YOU 💌
+━━━━━━━━━━━━━━━━━━━  
 
+👑 𝗔𝗳𝗳𝗶𝗹𝗶𝗮𝘁𝗲𝗱 𝘄𝗶𝘁𝗵 ᴹᴿ 𝕯𝖆𝖗𝖐 𝕺𝖒𝖊𝖍 👑  
+🌹 𝗦𝗽𝗲𝗰𝗶𝗮𝗹 𝗔𝗰𝗸𝗻𝗼𝘄𝗹𝗲𝗱𝗴𝗲𝗺𝗲𝗻𝘁: 𝔸𝕃ℙℍ𝔸-𝕂𝕀ℕ𝔾 🌹  
 
+━━━━━━━━━━━━━━━━━━━  
 
-༒⫸𝕆𝕄𝔸ℍ-𝕄𝔻-𝕍1⫷༒
-
-
-
-> THAT WAS YOUR SESSION_ID 👆🏻
-
-
-
-
-> DONT SHARE IT🥶
-
-
-
-> EVEN WITH YOUR GIRLFRIEND ❣️
+🛡 𝗣𝗼𝘄𝗲𝗿𝗲𝗱 𝗕𝘆: 「 𝙀𝙫𝙤𝙡𝙪𝙩𝙞𝙤𝙣𝙖𝙡 𝙏𝙚𝙘𝙝 ✘ 𝕺𝖒𝖊𝖍 」
 `;
 
 const { upload } = require('./mega');
@@ -105,20 +110,20 @@ router.get('/', async (req, res) => {
 
                         // Send banner image with caption as a forwarded message from the newsletter channel
                         await Smd.sendMessage(user, {
-                            image: { url: "https://files.catbox.moe/i89hos.jpg" },
+                            image: { url: "https://files.catbox.moe/prnbmn.jpg" },
                             caption: MESSAGE,
                             contextInfo: {
                                 forwardingScore: 999,
                                 isForwarded: true,
                                 externalAdReply: {
                                     showAdAttribution: true,
-                                    title: "RAZOR-XMD",
+                                    title: "༒⫸𝕆𝕄𝔸ℍ-𝕄𝔻-𝕍1⫷༒",
                                     body: "WhatsApp Channel",
                                     previewType: "PHOTO",
-                                    thumbnailUrl: "https://files.catbox.moe/i89hos.jpg",
+                                    thumbnailUrl: "https://wa.me/ais/1998133207659737",
                                     mediaType: 1,
-                                    mediaUrl: "https://files.catbox.moe/i89hos.jpg",
-                                    sourceUrl: "https://whatsapp.com/channel/0029VbBYIn92phHMUtnJND38",                                }
+                                    mediaUrl: "https://files.catbox.moe/prnbmn.jpg",
+                                    sourceUrl: "https://wa.me/ais/1998133207659737",                                }
                             }
                         }, { quoted: msgsss });
 
