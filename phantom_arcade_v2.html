@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phantom Arcade 👿</title>
+    <style>
+        @keyframes codeRain {
+            0% {background-position: 0 0;}
+            100% {background-position: 0 1000px;}
+        }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: black url('https://i.imgur.com/O7bJ9FZ.png') repeat;
+            background-size: 200px;
+            animation: codeRain 20s linear infinite;
+            color: #00ff9d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        input, button {
+            width: 90%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 25px;
+            border: none;
+        }
+        button {
+            background: #00ff9d;
+            color: black;
+            cursor: pointer;
+        }
+        .hidden { display: none; }
+        .back-arrow {
+            cursor: pointer;
+            color: #00ff9d;
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .section {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginPage">
+        <h2>Phantom Arcade 👿 Login</h2>
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="login()">Login</button>
+        <button onclick="showSignup()">Sign Up</button>
+    </div>
+
+    <div class="container hidden" id="signupPage">
+        <h2>Create Account</h2>
+        <input type="email" id="signupEmail" placeholder="Email Address">
+        <input type="password" id="signupPassword" placeholder="Password">
+        <button onclick="signup()">Create Account</button>
+        <span class="back-arrow" onclick="showLogin()">← Back</span>
+    </div>
+
+    <div class="container hidden" id="menuPage">
+        <h2>Main Menu</h2>
+        <button onclick="showSection('proxySection')">Proxy</button>
+        <button onclick="showSection('hackingSection')">Hacking</button>
+        <button onclick="showSection('chatbotSection')">Chatbot AI</button>
+        <button onclick="showSection('premiumSection')">Premium</button>
+        <button onclick="showSection('botsSection')">Bot Deployment</button>
+        <button onclick="showSection('socialSection')">Social</button>
+    </div>
+
+    <div class="container hidden" id="proxySection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Proxy Section</h2>
+        <input type="text" placeholder="Enter UID">
+        <p>Unlimited Dimes: <strong>7k</strong></p>
+        <p><strong>Purchase Payment:</strong><br><span style='font-size:18px; color:#ff4444;'>Palmpay Jackson<br>Account No: <b>7071145778</b></span></p>
+    </div>
+
+    <div class="container hidden" id="hackingSection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Hacking Tools</h2>
+        <button onclick="alert('Scanning... Complete (fake)')">Network Scanner</button>
+        <button onclick="alert('Brute force attempt failed (fake)')">Brute Force</button>
+        <button onclick="alert('Keygen generated: XXXX-XXXX (fake)')">Key Generator</button>
+    </div>
+
+    <div class="container hidden" id="chatbotSection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Chatbot AI</h2>
+        <div id="chatBox" style="height:200px; overflow-y:auto; border:1px solid #00ff9d; padding:10px; margin-bottom:10px; background:black;"></div>
+        <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter'){sendMessage()}">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="container hidden" id="premiumSection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Premium Packages</h2>
+        <p>Basic – $10</p>
+        <p>Pro – $30</p>
+        <p>Elite – $50</p>
+        <p>Payment Methods: Palmpay, BTC</p>
+    </div>
+
+    <div class="container hidden" id="botsSection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Bot Deployment</h2>
+        <p>Bug Bot – 5k</p>
+        <p>MD Bot – 4k</p>
+        <p>Chat Bot – 5k</p>
+        <p>Panel – 3k</p>
+    </div>
+
+    <div class="container hidden" id="socialSection">
+        <span class="back-arrow" onclick="showMenu()">← Back</span>
+        <h2>Social</h2>
+        <p>After payment, send proof of payment to our agent for logs.</p>
+    </div>
+
+    <script>
+        function showSignup(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('signupPage').classList.remove('hidden');}
+        function showLogin(){document.getElementById('signupPage').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
+        function signup(){alert('Account Created');showLogin();}
+        function login(){document.getElementById('loginPage').classList.add('hidden');document.getElementById('menuPage').classList.remove('hidden');alert('Turn VPN on to avoid tracking. Next time open with Tor browser.');}
+        function showMenu(){document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));document.getElementById('menuPage').classList.remove('hidden');}
+        function showSection(id){document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+        function sendMessage(){
+            const chatInput = document.getElementById('chatInput');
+            const chatBox = document.getElementById('chatBox');
+            const msg = chatInput.value;
+            if(msg.trim() === '') return;
+            chatBox.innerHTML += `<div><strong>You:</strong> ${msg}</div>`;
+            chatBox.innerHTML += `<div><strong>AI:</strong> Hi, how can I assist you today? (auto-reply)</div>`;
+            chatInput.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
